@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="ProductoService"
+             targetNamespace="http://localhost/practica"
+             xmlns:tns="http://localhost/practica"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+             xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+
+    <!-- Tipos de datos -->
+    <types>
+        <xsd:schema targetNamespace="http://localhost/practica">
+            <xsd:element name="id" type="xsd:int"/>
+            <xsd:element name="nombre" type="xsd:string"/>
+            <xsd:element name="precio" type="xsd:decimal"/>
+            <xsd:element name="stock" type="xsd:int"/>
+        </xsd:schema>
+    </types>
+
+    <!-- Mensajes -->
+    <message name="crearProductoRequest">
+        <part name="nombre" type="xsd:string"/>
+        <part name="precio" type="xsd:decimal"/>
+        <part name="stock" type="xsd:int"/>
+    </message>
+    <message name="crearProductoResponse">
+        <part name="return" type="xsd:string"/>
+    </message>
+
+    <message name="leerProductoRequest">
+        <part name="id" type="xsd:int"/>
+    </message>
+    <message name="leerProductoResponse">
+        <part name="return" type="xsd:string"/>
+    </message>
+
+    <message name="actualizarProductoRequest">
+        <part name="id" type="xsd:int"/>
+        <part name="nombre" type="xsd:string"/>
+        <part name="precio" type="xsd:decimal"/>
+        <part name="stock" type="xsd:int"/>
+    </message>
+    <message name="actualizarProductoResponse">
+        <part name="return" type="xsd:string"/>
+    </message>
+
+    <message name="eliminarProductoRequest">
+        <part name="id" type="xsd:int"/>
+    </message>
+    <message name="eliminarProductoResponse">
+        <part name="return" type="xsd:string"/>
+    </message>
+
+    <!-- PortType (operaciones disponibles) -->
+    <portType name="ProductoServicePortType">
+        <operation name="crearProducto">
+            <input message="tns:crearProductoRequest"/>
+            <output message="tns:crearProductoResponse"/>
+        </operation>
+        <operation name="leerProducto">
+            <input message="tns:leerProductoRequest"/>
+            <output message="tns:leerProductoResponse"/>
+        </operation>
+        <operation name="actualizarProducto">
+            <input message="tns:actualizarProductoRequest"/>
+            <output message="tns:actualizarProductoResponse"/>
+        </operation>
+        <operation name="eliminarProducto">
+            <input message="tns:eliminarProductoRequest"/>
+            <output message="tns:eliminarProductoResponse"/>
+        </operation>
+    </portType>
+
+    <!-- Binding SOAP -->
+    <binding name="ProductoServiceBinding" type="tns:ProductoServicePortType">
+        <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="crearProducto">
+            <soap:operation soapAction="crearProducto"/>
+            <input><soap:body use="encoded" namespace="urn:ProductoService" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></input>
+            <output><soap:body use="encoded" namespace="urn:ProductoService" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></output>
+        </operation>
+        <operation name="leerProducto">
+            <soap:operation soapAction="leerProducto"/>
+            <input><soap:body use="encoded" namespace="urn:ProductoService" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></input>
+            <output><soap:body use="encoded" namespace="urn:ProductoService" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></output>
+        </operation>
+        <operation name="actualizarProducto">
+            <soap:operation soapAction="actualizarProducto"/>
+            <input><soap:body use="encoded" namespace="urn:ProductoService" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></input>
+            <output><soap:body use="encoded" namespace="urn:ProductoService" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></output>
+        </operation>
+        <operation name="eliminarProducto">
+            <soap:operation soapAction="eliminarProducto"/>
+            <input><soap:body use="encoded" namespace="urn:ProductoService" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></input>
+            <output><soap:body use="encoded" namespace="urn:ProductoService" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/></output>
+        </operation>
+    </binding>
+
+    <!-- Servicio -->
+    <service name="ProductoService">
+        <port name="ProductoServicePort" binding="tns:ProductoServiceBinding">
+            <soap:address location="http://localhost/practica/servicioproductos.php"/>
+        </port>
+    </service>
+</definitions>
